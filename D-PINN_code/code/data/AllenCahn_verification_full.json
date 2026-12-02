@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "problem": "allen_cahn",
+  "level": "full",
+  "solver": "independent NumPy/SciPy float64 Fourier + contour ETDRK4; cubic twofold padding",
+  "reference": {
+    "problem": "allen_cahn",
+    "domain": [
+      0.0,
+      1.0,
+      -1.0,
+      1.0
+    ],
+    "coordinate_order": "t,x",
+    "array_order": "time,space",
+    "units": "nondimensional",
+    "reference_use": "evaluation_only",
+    "kind": "numerical",
+    "filename": "AllenCahn_reference.mat",
+    "sha256": "266e97eedd9ef543d7f6d370fa5f06388761aa7da2b97e476562dcf1d644a175",
+    "source": "https://raw.githubusercontent.com/PredictiveIntelligenceLab/CausalPINNs/f8195caeafb7bace6e42782a1afeba47a0e8212b/data/AC.mat",
+    "author_commit": "f8195caeafb7bace6e42782a1afeba47a0e8212b",
+    "author_solver": "Fourier 512, ETDRK4 dt=1e-5",
+    "compatibility": "periodic derivative is imposed for t>0; initial seam is not C1",
+    "periodic_endpoint_duplicated": false
+  },
+  "levels": [
+    [
+      512,
+      0.0001
+    ],
+    [
+      512,
+      5e-05
+    ],
+    [
+      1024,
+      5e-05
+    ]
+  ],
+  "comparisons": [
+    {
+      "from": [
+        512,
+        0.0001
+      ],
+      "to": [
+        512,
+        5e-05
+      ],
+      "relative_l2": 1.5068953326416289e-12,
+      "maximum_absolute": 1.1237233366045984e-11,
+      "final_relative_l2": 3.0809598149305035e-12
+    },
+    {
+      "from": [
+        512,
+        5e-05
+      ],
+      "to": [
+        1024,
+        5e-05
+      ],
+      "relative_l2": 8.315821092684598e-06,
+      "maximum_absolute": 0.0005871972707620632,
+      "final_relative_l2": 9.455370008142559e-07
+    }
+  ],
+  "author_vs_independent": {
+    "relative_l2": 8.30692968975695e-06,
+    "maximum_absolute": 0.000584588459519364,
+    "final_relative_l2": 1.8551235524484482e-07
+  },
+  "initial_max_absolute": 4.440892098500626e-16,
+  "acceptance": {
+    "author_relative_l2_max": 0.0001,
+    "temporal_refinement_relative_l2_max": 1e-07,
+    "spatial_refinement_relative_l2_max": 0.0001,
+    "initial_max_absolute_max": 1e-10
+  },
+  "full_reference_check_passed": true,
+  "elapsed_seconds": 39.01351749999958,
+  "limitation": "Refinement differences estimate numerical consistency, not a rigorous error bound. The t=0 seam is not C1; no derivative-periodicity check is asserted there."
+}

@@ -1,0 +1,72 @@
+Author implementations and reference sources are kept with their original notices.
+
+vendor/jaxpi_reference: PredictiveIntelligenceLab/jaxpi, Apache License 2.0.
+vendor/soap: nikhilvyas/SOAP, MIT License. This is the runtime SOAP implementation.
+vendor/SAweight.py: pnnl/ET-PINN, GPL version 3. BRDR formulas and semantics
+are ported from the credited author implementation; see vendor/license.txt
+and vendor/SOURCE_LOCK.json.
+vendor/schedule_free_reference: facebookresearch/schedule_free, Apache License 2.0.
+The active Schedule-Free wrapper follows the Optax 0.2.4 recurrence, Apache 2.0:
+https://github.com/google-deepmind/optax/blob/v0.2.4/optax/contrib/_schedule_free.py
+
+Per-repository SOURCE_LOCK.json files record immutable commit IDs and file hashes.
+The Burgers numerical reference is inherited from the user's existing E6 project.
+Its SHA-256 is frozen in research/pde_sources.json. The original file's provenance
+and identity have not been re-authenticated; no claim that it is the exact pinned
+jaxpi example is made. Future reference values are used for evaluation only.
+
+The Allen-Cahn numerical reference is from PredictiveIntelligenceLab/CausalPINNs,
+commit f8195caeafb7bace6e42782a1afeba47a0e8212b, data/AC.mat:
+https://github.com/PredictiveIntelligenceLab/CausalPINNs/blob/f8195caeafb7bace6e42782a1afeba47a0e8212b/data/AC.mat
+The accompanying source license is CC BY-NC-SA 4.0. Its complete text is preserved
+in data/AllenCahn_SOURCE_LICENSE.txt. Source and license hashes are recorded in
+research/pde_sources.json. Consult the accompanying terms when redistributing
+the dataset or these research materials.
+
+E7.3 complete-mechanism recipes (complete-recipes-v1)
+---------------------------------------------------
+The new paper_* configurations are independent, documented PyTorch ports of
+published mechanisms and author training recipes. They are not claims of exact
+author executable reproduction. Per-PDE source URLs, parameter choices, known
+paper/code discrepancies, original phase lengths and port limitations are in
+research/complete_recipes.json. Existing E7.2 common-protocol adaptations retain
+their original identities and are not relabeled as complete author recipes.
+
+SA-PINN: Levi McClenny and Ulisses Braga-Neto, JCP 2023,
+doi:10.1016/j.jcp.2022.111722; arXiv:2009.04544.
+https://github.com/levimcclenny/SA-PINNs/tree/master/Burgers
+https://github.com/levimcclenny/SA-PINNs/tree/master/Allen-Cahn
+The reviewed repository does not expose a root license in its visible file list.
+No wholesale author source file is bundled by the new recipe implementation.
+Mathematical mechanisms and experimental settings are credited here.
+
+gPINN: Jeremy Yu, Lu Lu, Xuhui Meng and George Em Karniadakis,
+CMAME 2022, doi:10.1016/j.cma.2022.114823.
+https://github.com/lu-group/gpinn (Apache License 2.0).
+The fixed-point Burgers stage is selected; the later RAR combination is not
+silently included in the paper_gpinn identity.
+
+RAD/RAR-D: Chenxi Wu, Min Zhu, Qinyang Tan, Yadhu Kartha and Lu Lu,
+CMAME 2023, doi:10.1016/j.cma.2022.115671.
+https://github.com/lu-group/pinn-sampling (Apache License 2.0).
+The probability formulas, exact-condition transform and alternating optimizer
+schedule are credited to this work. The outer update ceiling is an E7 protocol
+choice, not the original full experiment budget.
+
+BRDR: Wenqian Chen, Amanda A. Howard and Panos Stinis, JCP 2025,
+doi:10.1016/j.jcp.2025.114226; arXiv:2407.01613v2.
+https://github.com/pnnl/ET-PINN/tree/master/examples/PaperSAweight
+The existing GPL v3 BRDR notice and vendor/license.txt continue to apply.
+The modified-network and Fourier-input conventions are additionally credited to
+the author FNN and PaperSAweight example files listed in the recipe catalog.
+
+RBA: the authors of Residual-based attention in physics-informed neural networks,
+CMAME 2024, doi:10.1016/j.cma.2024.116805.
+https://github.com/soanagno/rba-pinns (MIT License).
+The complete Allen-Cahn configuration follows Code/Pytorch/allen-cahn_enhanced.ipynb,
+including its modified MLP, periodic Fourier inputs, IC coefficient and LR clock.
+
+New catalog branch URLs were reviewed on 2026-10-25 and are not immutable commit
+pins. The earlier statement about SOURCE_LOCK.json applies only where such a
+vendored lock exists. Published attribution does not imply that model arrays,
+sampling arrays, L-BFGS trajectories or final errors are numerically identical.
